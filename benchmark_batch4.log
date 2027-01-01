@@ -1,0 +1,62 @@
+/Users/explorer/Documents/VsCode/from-scratch-llm/.venv/lib/python3.14/site-packages/torch/_subclasses/functional_tensor.py:376: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/Users/explorer/Documents/VsCode/C program/main.py:18: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.blocks = nn.TransformerEncoder(layer, layers)
+Error: command buffer exited with error status.
+	The Metal Performance Shaders operations encoded on it may not have completed.
+	Error: 
+	(null)
+	Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory)
+	<AGXG17GFamilyCommandBuffer: 0x8586e0380>
+    label = <none> 
+    device = <AGXG17GDevice: 0x85944c000>
+        name = Apple M5 
+    commandQueue = <AGXG17GFamilyCommandQueue: 0x10587f620>
+        label = <none> 
+        device = <AGXG17GDevice: 0x85944c000>
+            name = Apple M5 
+    retainedReferences = 1
+device: mps
+parameters: 937M
+Traceback (most recent call last):
+  File "/Users/explorer/Documents/VsCode/C program/main.py", line 46, in <module>
+    step()
+    ~~~~^^
+  File "/Users/explorer/Documents/VsCode/C program/main.py", line 35, in step
+    logits = model(x)
+  File "/Users/explorer/Documents/VsCode/from-scratch-llm/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/explorer/Documents/VsCode/from-scratch-llm/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/explorer/Documents/VsCode/C program/main.py", line 23, in forward
+    h = self.blocks(self.emb(x), mask=mask)
+  File "/Users/explorer/Documents/VsCode/from-scratch-llm/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/explorer/Documents/VsCode/from-scratch-llm/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/explorer/Documents/VsCode/from-scratch-llm/.venv/lib/python3.14/site-packages/torch/nn/modules/transformer.py", line 539, in forward
+    is_causal = _detect_is_causal_mask(mask, is_causal, seq_len)
+  File "/Users/explorer/Documents/VsCode/from-scratch-llm/.venv/lib/python3.14/site-packages/torch/nn/modules/transformer.py", line 1249, in _detect_is_causal_mask
+    make_causal = bool((mask == causal_comparison).all())
+torch.OutOfMemoryError: MPS command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory). This error may have been asynchronously reported, so the stack trace below might be incorrect.
+       34.64 real         1.90 user         8.42 sys
+          2182021120  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              350207  page reclaims
+                4893  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              144933  voluntary context switches
+              184618  involuntary context switches
+         76543733774  instructions retired
+         42505927262  cycles elapsed
+         20818773072  peak memory footprint
+exit code: 1
